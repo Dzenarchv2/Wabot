@@ -38,16 +38,16 @@ Make sure the following packages are installed on your Termux or Linux environme
 Open Termux and run these commands:
 ``bash
 pkg update && pkg upgrade -y
-pkg install nodejs ffmpeg git -y
+pkg install nodejs ffmpeg git -y``
 
 ### 2. Clone the Repository
 ``bash
 git clone https://github.com/<your-username>/Whatsapp-Bot.git
-cd Whatsapp-Bot
+cd Whatsapp-Bot``
 
 ### 3. Install Node.js Libraries
 ``bash
-npm install
+npm install``
 
 ### 4. Configure Environment (`.env`)
 Copy `.env.example` to `.env` and edit the configuration:
@@ -70,11 +70,11 @@ ALLOWED_ORIGIN=*
 
 - **Run Bot + Web/API Server together:**
 ``bash
-  npm start
+  npm start``
 
 - **Run WhatsApp Bot only:**
 ``bash
-  node --env-file=.env bot.js
+  node --env-file=.env bot.js``
 
 ### Login Process (Pairing Code)
 On first launch, the terminal will display an **8-digit Pairing Code**.
@@ -165,15 +165,18 @@ Pastikan di Termux atau Linux kamu sudah terpasang paket-paket dasar ini:
 
 ### 1. Update Paket & Install Bahan Dasar
 Buka Termux dan jalankan perintah ini satu per satu:
+``bash
 pkg update && pkg upgrade -y
-pkg install nodejs ffmpeg git -y
+pkg install nodejs ffmpeg git -y``
 
 ### 2. Clone Repository
+``bash
 git clone https://github.com/<username-kamu>/Whatsapp-Bot.git
-cd Whatsapp-Bot
+cd Whatsapp-Bot``
 
 ### 3. Install Library Node.js
-npm install
+``bash
+npm install``
 
 ### 4. Atur Konfigurasi (`.env`)
 Salin file contoh `.env.example` menjadi `.env`, lalu edit isinya:
@@ -194,11 +197,13 @@ ALLOWED_ORIGIN=*
 
 ## 🚀 Cara Menjalankan Bot
 
-- **Menjalankan Bot + Server Web/API sekaligus:**
-  npm start
+- **Menjalankan Bot + Server Web/API sekaligus:
+``bash
+  npm start``
 
 - **Menjalankan Bot WhatsApp saja:**
-  node --env-file=.env bot.js
+``bash
+  node --env-file=.env bot.js``
 
 ### Proses Login (Pairing Code)
 Saat pertama kali dijalankan, terminal akan memunculkan **8 digit Pairing Code**.
