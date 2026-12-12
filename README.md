@@ -1,4 +1,4 @@
-**ENG**
+### **ENG**
 # 🤖 Multi-Device WhatsApp Bot
 
 A Node.js-based WhatsApp bot powered by `@whiskeysockets/baileys`. This project was built and tested directly using Termux on Android, ensuring it stays lightweight, uses minimal RAM, and runs smoothly on both Termux and Linux VPS environments.
@@ -36,14 +36,17 @@ Make sure the following packages are installed on your Termux or Linux environme
 
 ### 1. Update Packages & Install Dependencies
 Open Termux and run these commands:
+``bash
 pkg update && pkg upgrade -y
 pkg install nodejs ffmpeg git -y
 
 ### 2. Clone the Repository
+``bash
 git clone https://github.com/<your-username>/Whatsapp-Bot.git
 cd Whatsapp-Bot
 
 ### 3. Install Node.js Libraries
+``bash
 npm install
 
 ### 4. Configure Environment (`.env`)
@@ -66,9 +69,11 @@ ALLOWED_ORIGIN=*
 ## 🚀 Running the Bot
 
 - **Run Bot + Web/API Server together:**
+``bash
   npm start
 
 - **Run WhatsApp Bot only:**
+``bash
   node --env-file=.env bot.js
 
 ### Login Process (Pairing Code)
@@ -122,7 +127,7 @@ Make sure all of these are listed inside your `.gitignore` file.
 This project is licensed under the **Personal Use & Non-Abuse License** — see the [LICENSE](LICENSE) file for full terms and conditions.
 
 
-**IND**
+### **IND**
 # 🤖 WhatsApp Bot Multi-Device
 
 Bot WhatsApp berbasis Node.js pakai library `@whiskeysockets/baileys`. Proyek ini dibikin dan diuji langsung lewat Termux di HP Android, jadi dipastikan ringan, nggak makan banyak RAM, dan gampang dijalankan di Termux maupun VPS Linux.
