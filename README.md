@@ -43,7 +43,7 @@ pkg install nodejs ffmpeg git -y
 
 ### 2. Clone the Repository
 ```bash
-git clone https://github.com/<your-username>/Whatsapp-Bot.git
+git clone https://github.com/Dzenarchv2/Wabot.git
 cd Whatsapp-Bot
 ```
 
@@ -177,7 +177,7 @@ pkg install nodejs ffmpeg git -y
 
 ### 2. Clone Repository
 ```bash
-git clone https://github.com/<username-kamu>/Whatsapp-Bot.git
+git clone https://github.com/Dzenarchv2/Wabot.git
 cd Whatsapp-Bot
 ```
 
