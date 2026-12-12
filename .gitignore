@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment & Secrets
+.env
+
+# Sesi Login & Database Lokal Bot
+auth_info/
+data.json
+database.json
+
+# File Sementara & Sistem
+*.log
+tmp/
+.DS_Store
