@@ -12,7 +12,9 @@ module.exports = {
 
         // Ambil database dari bot.js (karena kita pakai module.exports, kita akses lewat global atau baca file ulang)
         const fs = require('fs');
-        let db = JSON.parse(fs.readFileSync('./database.json', 'utf-8'));
+        let db = {};
+            try { db = JSON.parse(fs.readFileSync('./database.json', 'utf-8')); } catch (e) {}
+        
         
         if (!db[remoteJid]) db[remoteJid] = {};
         
