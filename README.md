@@ -36,18 +36,21 @@ Make sure the following packages are installed on your Termux or Linux environme
 
 ### 1. Update Packages & Install Dependencies
 Open Termux and run these commands:
-``bash
+```bash
 pkg update && pkg upgrade -y
-pkg install nodejs ffmpeg git -y``
+pkg install nodejs ffmpeg git -y
+```
 
 ### 2. Clone the Repository
-``bash
+```bash
 git clone https://github.com/<your-username>/Whatsapp-Bot.git
-cd Whatsapp-Bot``
+cd Whatsapp-Bot
+```
 
 ### 3. Install Node.js Libraries
-``bash
-npm install``
+```bash
+npm install
+```
 
 ### 4. Configure Environment (`.env`)
 Copy `.env.example` to `.env` and edit the configuration:
@@ -69,12 +72,14 @@ ALLOWED_ORIGIN=*
 ## 🚀 Running the Bot
 
 - **Run Bot + Web/API Server together:**
-``bash
-  npm start``
+```bash
+  npm start
+```
 
 - **Run WhatsApp Bot only:**
-``bash
-  node --env-file=.env bot.js``
+```bash
+  node --env-file=.env bot.js
+```
 
 ### Login Process (Pairing Code)
 On first launch, the terminal will display an **8-digit Pairing Code**.
@@ -96,7 +101,7 @@ On first launch, the terminal will display an **8-digit Pairing Code**.
 ---
 
 ## 🗂️ Folder Structure
-
+```bash
 Whatsapp-Bot/
 ├── commands/          # All bot command modules
 ├── lib/               # Local database, game engine, moderation hooks, & helpers
@@ -108,7 +113,7 @@ Whatsapp-Bot/
 ├── package.json       # Project dependencies
 ├── .env.example       # Environment configuration template
 └── README.md          # Project documentation
-
+```
 ---
 
 ## ⚠️ Important Before Uploading to GitHub
@@ -165,18 +170,21 @@ Pastikan di Termux atau Linux kamu sudah terpasang paket-paket dasar ini:
 
 ### 1. Update Paket & Install Bahan Dasar
 Buka Termux dan jalankan perintah ini satu per satu:
-``bash
+```bash
 pkg update && pkg upgrade -y
-pkg install nodejs ffmpeg git -y``
+pkg install nodejs ffmpeg git -y
+```
 
 ### 2. Clone Repository
-``bash
+```bash
 git clone https://github.com/<username-kamu>/Whatsapp-Bot.git
-cd Whatsapp-Bot``
+cd Whatsapp-Bot
+```
 
 ### 3. Install Library Node.js
-``bash
-npm install``
+```bash
+npm install
+```
 
 ### 4. Atur Konfigurasi (`.env`)
 Salin file contoh `.env.example` menjadi `.env`, lalu edit isinya:
@@ -198,12 +206,14 @@ ALLOWED_ORIGIN=*
 ## 🚀 Cara Menjalankan Bot
 
 - **Menjalankan Bot + Server Web/API sekaligus:
-``bash
-  npm start``
+```bash
+  npm start
+```
 
 - **Menjalankan Bot WhatsApp saja:**
-``bash
-  node --env-file=.env bot.js``
+```bash
+  node --env-file=.env bot.js
+```
 
 ### Proses Login (Pairing Code)
 Saat pertama kali dijalankan, terminal akan memunculkan **8 digit Pairing Code**.
@@ -225,7 +235,7 @@ Saat pertama kali dijalankan, terminal akan memunculkan **8 digit Pairing Code**
 ---
 
 ## 🗂️ Struktur Folder
-
+```bash
 Whatsapp-Bot/
 ├── commands/          # Semua file perintah bot
 ├── lib/               # Database lokal, game engine, moderasi, & helper
@@ -237,7 +247,7 @@ Whatsapp-Bot/
 ├── package.json       # Daftar dependensi proyek
 ├── .env.example       # Template pengaturan environment
 └── README.md          # Dokumentasi proyek
-
+```
 ---
 
 ## ⚠️ Penting Sebelum Upload Ulang ke GitHub
