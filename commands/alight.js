@@ -2,7 +2,7 @@ module.exports = {
     name: 'amsend',
     execute: async (sock, msg, args, text) => {
         const remoteJid = msg.key.remoteJid;
-        const ownerNumber = "628**********"; // GANTI NOMOR LU
+        const ownerNumber = "62************"; // GANTI NOMOR LU
         if (msg.key.remoteJid.split('@')[0] !== ownerNumber) return; 
 
         const cmd = text.slice(1).split(' ')[0].toLowerCase();
