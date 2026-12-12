@@ -205,7 +205,7 @@ ALLOWED_ORIGIN=*
 
 ## 🚀 Cara Menjalankan Bot
 
-- **Menjalankan Bot + Server Web/API sekaligus:
+- **Menjalankan Bot + Server Web/API sekaligus:**
 ```bash
   npm start
 ```
