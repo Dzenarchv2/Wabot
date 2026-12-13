@@ -7,7 +7,8 @@ const CAT = {
     AI: ['🤖', 'AI'], ANIMANGA: ['📺', 'ANIMANGA'], BOT: ['⚙️', 'BOT'], DOWNLOADER: ['📥', 'DOWNLOADER'],
     FUN: ['🎉', 'FUN'], GAME: ['🎮', 'GAME'], GENERAL: ['📌', 'GENERAL'], GROUP_ADMIN: ['👑', 'GROUP ADMIN'],
     GROUP_SECURITY: ['🛡️', 'GROUP SECURITY'], PROFILE: ['👤', 'PROFILE'], SEARCH: ['🔎', 'SEARCH'],
-    STICKER: ['🖼️', 'STICKER'], TOOLS: ['🛠️', 'TOOLS'], WAIFU: ['💖', 'WAIFU'], OWNER: ['🔐', 'OWNER'], OTHER: ['📦', 'LAINNYA'],
+    STICKER: ['🖼️', 'STICKER'], TOOLS: ['🛠️', 'TOOLS'], WAIFU: ['💖', 'WAIFU'], OWNER: ['🔐', 'OWNER'],
+  OTHER: ['📦', 'LAINNYA'], 
 };
 const ORDER = Object.keys(CAT);
 
@@ -195,26 +196,39 @@ module.exports = {
         }
 
         // .menu (lengkap)
-        const botName = process.env.BOT_NAME || sock.user?.name || 'BOT';
-        const head = [
-            `╭━━〔 🤖 ${botName} 〕━━`,
-            `┃ 👋 Halo, ${msg.pushName || msg.senderNum}!`,
-            `┃ ⏱️ Runtime : ${runtime((Date.now() - global.botStart) / 1000)}`,
-            `┃ 📦 Command : ${total}`,
-            `┃ ⌨️ Prefix  : ${global.PREFIX || '.'}`,
-            `┃ 🔰 Mode    : ${data.settings.self ? 'Self' : 'Public'}`,
-            '╰━━━━━━━━━━━━━━',
-            '',
-            '📖 .menu <kategori> → detail + contoh',
-            '📖 .help <command> → cara pakai',
-        ].join('\n');
-        try {
-            await sock.sendMessage(jid, { image: { url: await animeimg() }, caption: head }, { quoted: msg });
-        } catch (e) {
-            await send(head, true);
+    const pfx = global.PREFIX || '!';
+    const botName = process.env.BOT_NAME || sock.user?.name || 'BOT';
+    const readMore = String.fromCharCode(8206).repeat(4001);
+    const head = [
+        `╭━━〔 🤖 ${botName} 〕━━`,
+        `┃ ⏱️ Runtime : ${runtime((Date.now() - global.botStart) / 1000)}`,
+        `┃ 📦 Command : ${total}`,
+        `┃ ⌨️ Prefix  : ${pfx}`,
+        `┃ 🔰 Mode    : ${data.settings.self ? 'Self' : 'Public'}`,
+        '╰━━━━━━━━━━━━━━',
+        '',
+        `📖 ${pfx}menu <kategori> → detail + contoh`,
+        `📖 ${pfx}help <command> → cara pakai`,
+    ].join('\n');
+    const body = fullLines(cats, keys).join('\n').replace(/│ ./g, '│ ' + pfx);
+    const foot = '\n\n🔒 = khusus owner\n💡 Contoh: ' + pfx + 'menu tools  |  ' + pfx + 'help calc';
+    const fullText = head + '\n' + readMore + '\n' + body + foot;
+
+    let thumbUrl = 'https://nekos.best/api/v2/waifu/0001.png';
+    try { thumbUrl = await animeimg(); } catch (e) {}
+
+    await sock.sendMessage(jid, {
+        text: fullText,
+        contextInfo: {
+            externalAdReply: {
+                title: botName,
+                body: 'Aktif ' + runtime((Date.now() - global.botStart) / 1000) + ' • ' + total + ' Perintah',
+                thumbnailUrl: thumbUrl,
+                sourceUrl: 'https://github.com/Dzenarchv2/Wabot',
+                mediaType: 1,
+                renderLargerThumbnail: true
+            }
         }
-        const parts = chunk(fullLines(cats, keys));
-        for (const p of parts) await send(p);
-        await send('🔒 = khusus owner\n💡 Contoh: .menu tools  |  .help calc');
-    }
+    }, { quoted: msg });
+  }
 };

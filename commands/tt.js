@@ -1,5 +1,3 @@
-const { tikdown } = require('@neelegirly/downloader');
-
 module.exports = {
     name: 'tt',
     execute: async (sock, msg, args, text) => {
@@ -8,8 +6,10 @@ module.exports = {
 
         try {
             await sock.sendMessage(msg.key.remoteJid, { text: '⏳ Sedang mengunduh video TikTok...' }, { quoted: msg });
-            const data = await tikdown(url);
-            await sock.sendMessage(msg.key.remoteJid, { video: { url: data.video }, caption: '✅ Berhasil diunduh!' }, { quoted: msg });
+            const res = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(url)}`);
+            const json = await res.json();
+            if (!json.data?.play) throw new Error('Video tidak ditemukan');
+            await sock.sendMessage(msg.key.remoteJid, { video: { url: json.data.play }, caption: `✅ ${json.data.title || 'Berhasil diunduh!'}` }, { quoted: msg });
         } catch (error) {
             console.error('Error TikTok:', error);
             await sock.sendMessage(msg.key.remoteJid, { text: '❌ Gagal mengunduh video TikTok.' }, { quoted: msg });

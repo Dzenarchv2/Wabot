@@ -1,6 +1,6 @@
 const baileys = require("@whiskeysockets/baileys");
 const makeWASocket = baileys.default;
-const { useMultiFileAuthState, DisconnectReason, downloadMediaMessage, normalizeMessageContent } = baileys;
+const { useMultiFileAuthState, DisconnectReason, downloadMediaMessage, normalizeMessageContent, fetchLatestBaileysVersion } = baileys;
 const pino = require("pino");
 const fs = require('fs');
 const qrcode = require('qrcode-terminal');
@@ -9,7 +9,7 @@ const { jidNum } = require('./lib/util');
 const games = require('./lib/games');
 const hooks = require('./lib/hooks');
 
-const PREFIX = process.env.PREFIX || '.';
+const PREFIX = process.env.BOT_PREFIX || '.';
 global.PREFIX = PREFIX;
 const OWNER_NUMBER = process.env.OWNER_NUMBER || "628872954267";
 const OWNER_IDS = (process.env.OWNER_IDS || "").split(",").map(s => s.trim()).filter(Boolean);
@@ -78,7 +78,9 @@ function decorate(msg) {
 async function startBot() {
     const { state, saveCreds } = await useMultiFileAuthState('./auth_info');
 
-    const sock = makeWASocket({
+    const { version } = await fetchLatestBaileysVersion();
+const sock = makeWASocket({
+    version,
         auth: state,
         logger: pino({ level: 'silent' }),
     });
