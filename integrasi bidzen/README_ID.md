@@ -1,12 +1,14 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:10b981,100:059669&height=200&section=header&text=WABOT&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Bot%20WhatsApp%20Multi-Device%20%E2%80%A2%20Kompatibel%20Termux%20%26%20Linux&descAlignY=60&descSize=18" alt="WABOT Banner" width="100%" />
+<a href="https://github.com/Dzenarchv2/Wabot">
+  <img src="https://img.shields.io/badge/🤖_WABOT-Bot_WhatsApp_Multi--Device-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WABOT Banner" width="85%" />
+</a>
 
 <h3>Bot WhatsApp Multi-Device berbasis Node.js menggunakan @whiskeysockets/baileys</h3>
 
 <p>
-  <a href="./README.md"><img src="https://img.shields.io/badge/Language-English-1f2937?style=for-the-badge" alt="English"></a>
-  <a href="./README_ID.md"><img src="https://img.shields.io/badge/Bahasa-Indonesia-059669?style=for-the-badge" alt="Bahasa Indonesia"></a>
+  <a href="https://github.com/Dzenarchv2/Wabot/blob/main/README.md"><img src="https://img.shields.io/badge/Language-English-1f2937?style=for-the-badge" alt="English"></a>
+  <a href="https://github.com/Dzenarchv2/Wabot/blob/main/integrasi%20bidzen/README_ID.md"><img src="https://img.shields.io/badge/Bahasa-Indonesia-059669?style=for-the-badge" alt="Bahasa Indonesia"></a>
 </p>
 
 <p>
@@ -40,91 +42,39 @@ Ada juga kumpulan tools praktis buat kebutuhan sehari-hari maupun ngoding, seper
 
 Terakhir, di dalam proyek ini udah sekalian ada server HTTP lokal (`api.js`) yang jalan bareng bot lewat `index.js`. Server ini nyediain endpoint API anime dan bisa dipakai buat nge-host halaman web statis kalau kamu naruh file HTML/CSS/JS di dalam folder `website/`.
 
----
-
 ## 🛠️ Persyaratan Sebelum Install
-
-Pastikan di Termux atau Linux kamu sudah terpasang paket-paket dasar ini:
 - **Node.js** (disarankan versi 18 ke atas)
 - **FFmpeg** (wajib ada biar fitur stiker, VN, dan edit gambar jalan)
 - **Git**
 
----
-
 ## 📦 Cara Pemasangan (Termux & Linux)
-
-### 1. Update Paket & Install Bahan Dasar
-Buka Termux dan jalankan perintah ini satu per satu:
-```bash
-pkg update && pkg upgrade -y
-pkg install nodejs ffmpeg git -y
-```
-
-### 2. Clone Repository
-```bash
-git clone https://github.com/Dzenarchv2/Wabot.git
-cd Wabot
-```
-
-### 3. Install Library Node.js
-```bash
-npm install
-```
-
-### 4. Atur Konfigurasi (`.env`)
-Salin file contoh `.env.example` menjadi `.env`, lalu edit isinya:
-```bash
-cp .env.example .env
-nano .env
-```
-
-Isi konfigurasi di dalamnya seperti ini (ganti dengan datamu sendiri):
-```env
-GROQ_API_KEY=isi_api_key_dari_console.groq.com
-OWNER_NUMBER=628xxxxxxxxxx
-PAIRING_NUMBER=628xxxxxxxxxx
-PREFIX=.
-PORT=3000
-ALLOWED_ORIGIN=*
-```
-
-*(Catatan: `OWNER_NUMBER` diisi nomor WhatsApp kamu sebagai admin bot, sedangkan `PAIRING_NUMBER` diisi nomor yang mau dijadikan bot. Gunakan awalan `62`, tanpa tanda `+` atau spasi).*
-
----
+1. **Update Paket & Install Bahan Dasar:**
+   ```bash
+   pkg update && pkg upgrade -y && pkg install nodejs ffmpeg git -y
+   ```
+2. **Clone Repository & Install Library:**
+   ```bash
+   git clone https://github.com/Dzenarchv2/Wabot.git && cd Wabot && npm install
+   ```
+3. **Atur Konfigurasi (`.env`):**
+   ```bash
+   cp .env.example .env && nano .env
+   ```
+   Isi variabel dengan datamu (`GROQ_API_KEY`, `OWNER_NUMBER`, `PAIRING_NUMBER`, `PREFIX=.`, `PORT=3000`, `ALLOWED_ORIGIN=*`).
 
 ## 🚀 Cara Menjalankan Bot
-
-- **Menjalankan Bot + Server Web/API sekaligus:**
-```bash
-npm start
-```
-
-- **Menjalankan Bot WhatsApp saja:**
-```bash
-node --env-file=.env bot.js
-```
-
-### Proses Login (Pairing Code)
-Saat pertama kali dijalankan, terminal akan memunculkan **8 digit Pairing Code**.
-1. Buka WhatsApp di HP yang nomornya dipakai sebagai bot.
-2. Masuk ke **Perangkat Tertaut (Linked Devices) > Tautkan Perangkat**.
-3. Pilih **Tautkan dengan nomor telepon saja**, lalu masukkan 8 digit kode yang muncul di Termux.
-4. Tunggu beberapa detik sampai muncul log bahwa bot sudah terhubung.
-
----
+- **Menjalankan Bot + Server Web/API sekaligus:** `npm start`
+- **Menjalankan Bot WhatsApp saja:** `node --env-file=.env bot.js`
+- **Proses Login (Pairing Code):** Masukkan 8 digit Pairing Code yang muncul di terminal ke **WhatsApp > Perangkat Tertaut (Linked Devices) > Tautkan Perangkat > Tautkan dengan nomor telepon saja**.
 
 ## 💡 Contoh Penggunaan Dasar
-
 - `.menu` — Menampilkan semua daftar fitur yang tersedia
 - `.menu tools` — Melihat daftar perintah khusus kategori tertentu
 - `.help calc` — Melihat penjelasan dan contoh pemakaian sebuah command
 - `.ai halo, jelaskan apa itu Node.js` — Bertanya ke AI
 - `.sticker` — Kirim atau reply gambar/video untuk dijadikan stiker
 
----
-
 ## 🗂️ Struktur Folder
-
 ```text
 Wabot/
 ├── commands/          # Semua file perintah bot
@@ -139,19 +89,8 @@ Wabot/
 └── README.md          # Dokumentasi proyek
 ```
 
----
-
 ## ⚠️ Penting Sebelum Upload Ulang ke GitHub
-
-Jangan pernah membagikan atau mengunggah file-file pribadi berikut ke repository publik:
-- Folder `auth_info/` (berisi sesi login akun WhatsApp kamu)
-- File `.env` (berisi API Key dan nomor pribadi)
-- File `data.json` & `database.json` (data pengguna dan grup)
-
-Pastikan semuanya sudah tertulis di dalam file `.gitignore`.
-
----
+Jangan pernah membagikan atau mengunggah folder `auth_info/`, file `.env`, `data.json`, maupun `database.json` ke repository publik. Pastikan semuanya sudah tertulis di dalam file `.gitignore`.
 
 ## 📄 Lisensi
-
-Proyek ini menggunakan **MIT License** — silakan baca file [LICENSE](./LICENSE) untuk aturan penggunaan lengkapnya.
+Proyek ini menggunakan **MIT License** — silakan baca file [LICENSE](https://github.com/Dzenarchv2/Wabot/blob/main/LICENSE) untuk aturan penggunaan lengkapnya.
