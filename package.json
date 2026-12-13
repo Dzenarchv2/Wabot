@@ -3,7 +3,6 @@
     "@google/generative-ai": "^0.24.1",
     "@ienznotfound/smeme-canvas": "^1.0.2",
     "@img/sharp-wasm32": "^0.35.5",
-    "@neelegirly/downloader": "^0.1.66",
     "@vitalets/google-translate-api": "^9.2.1",
     "@whiskeysockets/baileys": "^7.0.0-rc.14",
     "bexxcanvas": "^2.0.0",
