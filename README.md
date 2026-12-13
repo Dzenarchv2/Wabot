@@ -7,7 +7,7 @@
 
 <p>
   <a href="./README.md"><img src="https://img.shields.io/badge/Language-English-059669?style=for-the-badge" alt="English"></a>
-  <a href=".integrasi bidzen/README_ID.md"><img src="https://img.shields.io/badge/Bahasa-Indonesia-1f2937?style=for-the-badge" alt="Bahasa Indonesia"></a>
+  <a href="integrasi bidzen/README_ID.md"><img src="https://img.shields.io/badge/Bahasa-Indonesia-1f2937?style=for-the-badge" alt="Bahasa Indonesia"></a>
 </p>
 
 <p>
