@@ -1,6 +1,7 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:10b981,100:059669&height=200&section=header&text=WABOT&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Multi-Device%20WhatsApp%20Bot%20%E2%80%A2%20Termux%20%26%20Linux%20Compatible&descAlignY=60&descSize=18" alt="WABOT Banner" width="100%" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=42&pause=1000&color=25D366&center=true&vCenter=true&width=600&height=90&lines=🤖+WABOT;Multi-Device+WhatsApp+Bot;280%2B+Modular+Commands" alt="WABOT Banner" />
+
 
 <h3>A Node.js-based Multi-Device WhatsApp Bot powered by @whiskeysockets/baileys</h3>
 
