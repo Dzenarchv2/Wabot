@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=42&pause=1000&color=25D366&center=true&vCenter=true&width=600&height=90&lines=🤖+WABOT;Multi-Device+WhatsApp+Bot;280%2B+Modular+Commands" alt="WABOT Banner" />
+<img src="./banner.png" alt="WABOT Banner" width="350" />
 
 
 <h3>A Node.js-based Multi-Device WhatsApp Bot powered by @whiskeysockets/baileys</h3>
