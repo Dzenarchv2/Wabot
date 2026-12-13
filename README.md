@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://github.com/Dzenarchv2/Wabot">
+<a href="https://github.com/Dzenarchv2/Wabot/integrasi-bidzen/image.jpg">
   <img src="https://img.shields.io/badge/🤖_WABOT-Multi--Device_WhatsApp_Bot-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WABOT Banner" width="85%" />
 </a>
 
