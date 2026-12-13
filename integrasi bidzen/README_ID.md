@@ -1,7 +1,8 @@
 <div align="center">
 
 <a href="https://github.com/Dzenarchv2/Wabot">
-  <img src="https://img.shields.io/badge/🤖_WABOT-Bot_WhatsApp_Multi--Device-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WABOT Banner" width="85%" />
+  <img src="https://github.com/Dzenarchv2/Wabot/blob/main/integrasi%20bidzen/image.jpg?raw=true" alt="WABOT Banner" width="125%" />
+  
 </a>
 
 <h3>Bot WhatsApp Multi-Device berbasis Node.js menggunakan @whiskeysockets/baileys</h3>
