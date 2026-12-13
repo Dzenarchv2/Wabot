@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://github.com/Dzenarchv2/Wabot">
-  <img src="https://github.com/Dzenarchv2/Wabot/blob/main/banner.jpg?raw=true" alt="WABOT Banner" width="100%" />
+  <img src="https://github.com/Dzenarchv2/Wabot/blob/main/image.jpg?raw=true" alt="WABOT Banner" width="100%" />
   
 </a>
 
