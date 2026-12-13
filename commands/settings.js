@@ -10,7 +10,7 @@ module.exports = {
 
         if (!newText) return await sock.sendMessage(remoteJid, { text: `❌ Contoh: .${cmd} Halo @user, selamat datang di @group!` }, { quoted: msg });
 
-        // Ambil database dari bot.js (karena kita pakai module.exports, kita akses lewat global atau baca file ulang)
+        // Database dari bot.js
         const fs = require('fs');
         let db = {};
             try { db = JSON.parse(fs.readFileSync('./database.json', 'utf-8')); } catch (e) {}
