@@ -24,5 +24,6 @@ jobs:
           node --check index.js
           node --check bot.js
           node --check api.js
+          node --check control-api.js
           node --check animeimg.js
           for f in commands/*.js lib/*.js; do node --check "$f"; done

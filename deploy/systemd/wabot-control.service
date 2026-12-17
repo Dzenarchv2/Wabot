@@ -1,0 +1,22 @@
+[Unit]
+Description=Wabot control API for Bizenn dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=wabot
+WorkingDirectory=/opt/wabot
+StateDirectory=wabot
+EnvironmentFile=/opt/wabot/.env
+EnvironmentFile=/etc/wabot/control.env
+Environment=WABOT_SETTINGS_FILE=/var/lib/wabot/web-settings.json
+ExecStart=/usr/bin/env node /opt/wabot/control-api.js
+Restart=on-failure
+RestartSec=5
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/wabot
+
+[Install]
+WantedBy=multi-user.target

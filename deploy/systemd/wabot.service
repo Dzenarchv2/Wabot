@@ -1,0 +1,22 @@
+[Unit]
+Description=Wabot WhatsApp bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=wabot
+WorkingDirectory=/opt/wabot
+StateDirectory=wabot
+Environment=WABOT_AUTH_DIR=/var/lib/wabot/auth_info
+Environment=WABOT_DATABASE_FILE=/var/lib/wabot/database.json
+Environment=WABOT_DATA_FILE=/var/lib/wabot/data.json
+Environment=WABOT_SETTINGS_FILE=/var/lib/wabot/web-settings.json
+ExecStart=/usr/bin/env node --env-file=/opt/wabot/.env /opt/wabot/index.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target

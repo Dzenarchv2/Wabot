@@ -116,6 +116,9 @@ notepad .env
 
 ## 🚀 Running the Bot
 
+For the Bizenn dashboard integration (VPS controls, systemd setup, and GitHub
+auto-deployment), see [`integrasi bidzen/SETUP_CONTROL_ID.md`](./integrasi%20bidzen/SETUP_CONTROL_ID.md).
+
 ### Termux & Linux (Bash)
 ```bash
 npm start
