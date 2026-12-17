@@ -30,6 +30,7 @@
 - **🎮 Mini-Games & Leveling:** Interactive chat games (`!tebakbendera`, `!tebakibukota`, `!susunkata`, `!tebakkata`, `!math`) with XP, points, daily rewards (`!daily`), and leaderboards.
 - **📺 Anime & Manga:** Search AniList & MyAnimeList, daily airing schedules, anime scene finder from screenshots (`!whatanime`), and random anime artwork.
 - **🌐 Multi-Server Architecture:** Runs the **WhatsApp Bot**, **Local REST API (Port 3000)**, and **Python Server (Port 5000)** simultaneously from a single entry point (`index.js`).
+- **🖥️ Bizenn Web Dashboard:** Manage the VPS bot service, prefix, and owner-only mode from [bizenn.netlify.app](https://bizenn.netlify.app).
 
 ---
 
@@ -39,17 +40,35 @@
 Wabot/
 ├── commands/              # 280+ modular bot command files
 ├── lib/                   # Database helpers, game engine, & moderation hooks
+├── deploy/                 # systemd units and restricted sudo policies
 ├── integrasi bidzen/
 │   ├── server.py          # Local Python HTTP server (Port 5000)
 │   ├── image.jpg          # Repository banner asset
 │   └── README_ID.md       # Indonesian documentation
 ├── api.js                 # Local REST API & static web server (Port 3000)
+├── control-api.js         # Authenticated local API for dashboard controls (Port 3100)
 ├── animeimg.js            # Multi-source random anime image fetcher
 ├── bot.js                 # Core Baileys connection & message handler
 ├── index.js               # Main entry point (Bot + API + Python Server)
 ├── .env.example           # Environment configuration template
 └── package.json           # Project dependencies
 ```
+
+---
+
+## 🖥️ Bizenn Web Dashboard
+
+The public [Bizenn website](https://bizenn.netlify.app) provides a login-protected
+dashboard for bot management. Its Wabot panel can check service status, start, stop,
+or restart the VPS service, and update the command prefix and owner-only mode. WhatsApp
+conversations still happen in WhatsApp; the website is the control panel.
+
+The control API binds to localhost and must be exposed through an HTTPS reverse proxy.
+Only the configured Supabase admin email can use it, and every request also requires a
+private bearer token. Configure systemd and GitHub Actions auto-deploy by following
+[`integrasi bidzen/SETUP_CONTROL_ID.md`](./integrasi%20bidzen/SETUP_CONTROL_ID.md).
+Pushes to `main` deploy Wabot to the VPS once the required GitHub Actions secrets are
+configured. The website UI itself deploys from the Website-botwa repository.
 
 ---
 
