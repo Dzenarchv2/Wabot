@@ -4,12 +4,15 @@ const { useMultiFileAuthState, DisconnectReason, downloadMediaMessage, normalize
 const pino = require("pino");
 const fs = require('fs');
 const qrcode = require('qrcode-terminal');
-const data = require('./lib/data');
 const { jidNum } = require('./lib/util');
 const games = require('./lib/games');
 const hooks = require('./lib/hooks');
+const { readWebSettings } = require('./lib/web-settings');
 
-const PREFIX = process.env.BOT_PREFIX || '.';
+const data = require('./lib/data');
+const webSettings = readWebSettings({ self: data.settings.self });
+data.settings.self = webSettings.self;
+const PREFIX = webSettings.prefix;
 global.PREFIX = PREFIX;
 const OWNER_NUMBER = process.env.OWNER_NUMBER || "628**********";
 const OWNER_IDS = (process.env.OWNER_IDS || "").split(",").map(s => s.trim()).filter(Boolean);
@@ -19,7 +22,7 @@ global.botStart = Date.now();
 
 // Database lama (teks welcome/goodbye dari .setwelcome)
 function loadDB() {
-    try { return JSON.parse(fs.readFileSync('./database.json', 'utf-8')); } catch (e) { return {}; }
+    try { return JSON.parse(fs.readFileSync(process.env.WABOT_DATABASE_FILE || './database.json', 'utf-8')); } catch (e) { return {}; }
 }
 
 // --- LOAD COMMAND ---
@@ -76,7 +79,7 @@ function decorate(msg) {
 }
 
 async function startBot() {
-    const { state, saveCreds } = await useMultiFileAuthState('./auth_info');
+    const { state, saveCreds } = await useMultiFileAuthState(process.env.WABOT_AUTH_DIR || './auth_info');
 
     const { version } = await fetchLatestBaileysVersion();
 const sock = makeWASocket({

@@ -2,3 +2,5 @@ node_modules/
 session/
 .env
 data.json
+auth_info/
+web-settings.json

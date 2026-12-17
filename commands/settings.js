@@ -12,8 +12,9 @@ module.exports = {
 
         // Database dari bot.js
         const fs = require('fs');
+        const databaseFile = process.env.WABOT_DATABASE_FILE || './database.json';
         let db = {};
-            try { db = JSON.parse(fs.readFileSync('./database.json', 'utf-8')); } catch (e) {}
+            try { db = JSON.parse(fs.readFileSync(databaseFile, 'utf-8')); } catch (e) {}
         
         
         if (!db[remoteJid]) db[remoteJid] = {};
@@ -32,6 +33,6 @@ module.exports = {
             await sock.sendMessage(remoteJid, { text: '✅ Teks Goodbye direset ke default.' }, { quoted: msg });
         }
 
-        fs.writeFileSync('./database.json', JSON.stringify(db, null, 2));
+        fs.writeFileSync(databaseFile, JSON.stringify(db, null, 2));
     }
 };
