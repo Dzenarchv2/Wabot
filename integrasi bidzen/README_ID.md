@@ -30,6 +30,7 @@
 - **🎮 Mini-Games & Sistem Level:** Permainan interaktif di chat (`!tebakbendera`, `!tebakibukota`, `!susunkata`, `!tebakkata`, `!math`) lengkap dengan XP, poin, hadiah harian (`!daily`), dan papan peringkat.
 - **📺 Anime & Manga:** Pencarian AniList & MyAnimeList, jadwal tayang anime harian, deteksi judul anime dari screenshot (`!whatanime`), serta gambar anime acak.
 - **🌐 Arsitektur Multi-Server:** Menjalankan **Bot WhatsApp**, **REST API Lokal (Port 3000)**, dan **Server Python (Port 5000)** secara bersamaan dalam satu perintah (`index.js`).
+- **🖥️ Dashboard Web Bizenn:** Kelola layanan bot di VPS, prefix, dan mode owner saja melalui [bizenn.netlify.app](https://bizenn.netlify.app).
 
 ---
 
@@ -39,17 +40,34 @@
 Wabot/
 ├── commands/              # 280+ file command bot modular
 ├── lib/                   # Helper database, game engine, & hooks moderasi
+├── deploy/                # Unit systemd dan aturan sudo terbatas
 ├── integrasi bidzen/
 │   ├── server.py          # Server HTTP Python lokal (Port 5000)
 │   ├── image.jpg          # Aset gambar banner repositori
 │   └── README_ID.md       # Dokumentasi Bahasa Indonesia
 ├── api.js                 # REST API lokal & web statis (Port 3000)
+├── control-api.js         # API kontrol dashboard terautentikasi (Port 3100)
 ├── animeimg.js            # Pengambil gambar anime acak multi-sumber
 ├── bot.js                 # Koneksi inti Baileys & handler pesan
 ├── index.js               # Entry point utama (Bot + API + Server Python)
 ├── .env.example           # Template konfigurasi environment
 └── package.json           # Daftar dependensi proyek
 ```
+
+---
+
+## 🖥️ Dashboard Web Bizenn
+
+Website [Bizenn](https://bizenn.netlify.app) menyediakan dashboard yang hanya bisa
+digunakan setelah login. Panel Wabot dapat melihat status layanan, menjalankan,
+mematikan, atau me-restart bot di VPS, serta mengubah prefix dan mode owner saja.
+Percakapan tetap dilakukan melalui WhatsApp; website berfungsi sebagai panel kontrol.
+
+API kontrol hanya listen di localhost dan harus dipublikasikan melalui reverse proxy
+HTTPS. Akses dibatasi ke email admin Supabase yang dikonfigurasi dan token bearer
+rahasia. Ikuti [panduan setup VPS, Netlify, dan auto-deploy](./SETUP_CONTROL_ID.md).
+Setelah GitHub Actions secrets disiapkan, setiap push ke `main` memperbarui Wabot di
+VPS. UI website diperbarui melalui repository Website-botwa.
 
 ---
 

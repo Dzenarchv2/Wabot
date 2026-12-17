@@ -11,6 +11,9 @@ Gunakan Ubuntu/Debian dengan Node.js 20+, systemd, Git, dan Caddy (atau Nginx).
 Buat akun layanan tanpa login `wabot` dan akun deployment `wabot-deploy`, lalu clone
 repository ke `/opt/wabot`:
 
+Untuk integrasi dashboard, kelola bot hanya dengan systemd. Jangan menjalankan bot
+yang sama melalui PM2 sekaligus.
+
 ```bash
 sudo useradd --system --create-home --shell /usr/sbin/nologin wabot
 sudo useradd --create-home --shell /bin/bash wabot-deploy
