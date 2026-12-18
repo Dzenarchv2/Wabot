@@ -11,6 +11,7 @@ StateDirectory=wabot
 EnvironmentFile=/opt/wabot/.env
 EnvironmentFile=/etc/wabot/control.env
 Environment=WABOT_SETTINGS_FILE=/var/lib/wabot/web-settings.json
+Environment=WABOT_SESSION_ROOT=/var/lib/wabot/users
 ExecStart=/usr/bin/env node /opt/wabot/control-api.js
 Restart=on-failure
 RestartSec=5

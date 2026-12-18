@@ -1,5 +1,5 @@
 [Unit]
-Description=Wabot WhatsApp bot
+Description=Wabot public API services
 After=network-online.target
 Wants=network-online.target
 
@@ -12,6 +12,7 @@ Environment=WABOT_AUTH_DIR=/var/lib/wabot/auth_info
 Environment=WABOT_DATABASE_FILE=/var/lib/wabot/database.json
 Environment=WABOT_DATA_FILE=/var/lib/wabot/data.json
 Environment=WABOT_SETTINGS_FILE=/var/lib/wabot/web-settings.json
+Environment=WABOT_SKIP_BOT=1
 ExecStart=/usr/bin/env node --env-file=/opt/wabot/.env /opt/wabot/index.js
 Restart=on-failure
 RestartSec=5

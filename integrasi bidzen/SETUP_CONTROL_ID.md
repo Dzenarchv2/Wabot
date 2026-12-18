@@ -2,8 +2,8 @@
 
 Dashboard Bizenn mengontrol Wabot melalui `control-api.js`. API hanya listen di
 `127.0.0.1:3100`; gunakan reverse proxy HTTPS dan jangan buka port 3100 ke internet.
-Endpoint memerlukan bearer token dan website juga membatasi akses ke satu email admin
-Supabase.
+Endpoint memerlukan bearer token server-side. Website memverifikasi akun Supabase dan
+perangkat yang sedang aktif sebelum meneruskan perintah ke API.
 
 ## 1. Siapkan Wabot di VPS
 
@@ -27,7 +27,8 @@ sudo install -o wabot -g wabot -m 600 /opt/wabot/database.json /var/lib/wabot/da
 ```
 
 Isi `/opt/wabot/.env` dengan konfigurasi bot milikmu (lihat `.env.example`), lalu
-pastikan file hanya bisa dibaca akun layanan:
+pastikan file hanya bisa dibaca akun layanan. Jangan memasukkan kredensial WhatsApp
+pengguna ke file ini; kredensial setiap sesi disimpan terpisah di direktori data user.
 
 ```bash
 sudo chown wabot:wabot /opt/wabot/.env
@@ -42,14 +43,15 @@ Periksa lokasi `systemctl`, `node`, dan `env` dengan `command -v`. Unit mengguna
 ```bash
 sudo install -m 644 /opt/wabot/deploy/systemd/wabot.service /etc/systemd/system/
 sudo install -m 644 /opt/wabot/deploy/systemd/wabot-control.service /etc/systemd/system/
+sudo install -m 644 /opt/wabot/deploy/systemd/wabot-user@.service /etc/systemd/system/
 sudo install -m 440 /opt/wabot/deploy/sudoers/wabot-control /etc/sudoers.d/wabot-control
 sudo install -m 440 /opt/wabot/deploy/sudoers/wabot-deploy /etc/sudoers.d/wabot-deploy
 sudo visudo -cf /etc/sudoers.d/wabot-control
 sudo visudo -cf /etc/sudoers.d/wabot-deploy
 ```
 
-Buat token kontrol acak dan simpan di file root-only. Token yang sama nanti dipasang
-di Netlify:
+Buat token kontrol acak dan simpan di file root-only. Token yang sama nanti dipasang sebagai environment variable server-side pada hosting
+website:
 
 ```bash
 sudo install -d -m 700 /etc/wabot
@@ -58,7 +60,9 @@ sudo chown root:root /etc/wabot/control.env
 sudo chmod 600 /etc/wabot/control.env
 ```
 
-Jalankan bot dan API kontrol:
+Jalankan API publik Wabot dan API kontrol. Unit `wabot.service` hanya menjalankan API
+Anime/Python; setiap akun WhatsApp akan berjalan dalam unit terpisah
+`wabot-user@<supabase-user-id>.service` saat pengguna menautkan nomor:
 
 ```bash
 sudo systemctl daemon-reload
@@ -66,8 +70,8 @@ sudo systemctl enable --now wabot.service wabot-control.service
 sudo journalctl -u wabot.service -f
 ```
 
-Pada awal instalasi, ikuti pairing code WhatsApp yang tercetak di log. Jangan hapus
-`/opt/wabot/auth_info`; folder itu menyimpan sesi perangkat tertaut.
+Pairing WhatsApp dilakukan oleh pengguna melalui dashboard. Sesi setiap akun tersimpan
+terpisah di `/var/lib/wabot/users/<supabase-user-id>/auth_info`.
 
 ## 3. Sediakan HTTPS untuk API
 
@@ -87,22 +91,25 @@ Tes status dari VPS:
 
 ```bash
 curl -H "Authorization: Bearer $(sudo sed -n 's/^WABOT_CONTROL_TOKEN=//p' /etc/wabot/control.env)" \
-  https://api.example.com/api/status
+  "https://api.example.com/api/status?userId=<SUPABASE_USER_UUID>"
 ```
 
-## 4. Konfigurasi Netlify
+## 4. Konfigurasi website
 
-Tambahkan environment variables ini di **Netlify → Site configuration → Environment
-variables**, lalu trigger redeploy:
+Atur environment variables berikut pada hosting website, lalu build/deploy ulang:
 
 | Variable | Nilai |
 | --- | --- |
 | `WABOT_CONTROL_URL` | URL HTTPS, misalnya `https://api.example.com` |
 | `WABOT_CONTROL_TOKEN` | Token dari `/etc/wabot/control.env` |
-| `WABOT_ADMIN_EMAIL` | Email akun admin yang digunakan login ke Bizenn/Supabase |
 
 Jangan memakai awalan `NEXT_PUBLIC_` untuk token. Route server Bizenn memverifikasi
-sesi Supabase dan email admin sebelum meneruskan permintaan ke VPS.
+sesi Supabase dan kepemilikan sesi perangkat sebelum meneruskan perintah ke VPS.
+Website yang dijalankan pada VPS yang sama dapat memakai `http://127.0.0.1:3100` sebagai
+`WABOT_CONTROL_URL`; website di host lain harus menggunakan HTTPS reverse proxy.
+Jika kuota Netlify habis, aplikasi Next.js dapat dijalankan di VPS atau hosting Node.js
+lain. Untuk tetap memakai alamat website yang lama, domain/DNS harus diarahkan ke hosting
+baru; alamat bawaan `*.netlify.app` tidak dapat dipindahkan ke VPS.
 
 ## 5. Aktifkan auto-deploy dari GitHub
 
@@ -124,10 +131,10 @@ setelah semuanya siap, jalankan ulang workflow lewat **Actions → Deploy Wabot 
 → Run workflow**.
 
 Workflow `.github/workflows/deploy-vps.yml` akan memvalidasi sintaks, fast-forward
-`/opt/wabot` ke `main`, memasang dependensi, lalu me-restart kedua unit systemd pada
-setiap push ke `main`. Deploy gagal dengan aman jika checkout VPS memiliki perubahan
-lokal yang tidak bisa di-fast-forward.
+`/opt/wabot` ke `main`, memasang dependensi, lalu me-restart API kontrol dan semua sesi
+WhatsApp yang aktif pada setiap push ke `main`. Deploy gagal dengan aman jika checkout
+VPS memiliki perubahan lokal yang tidak bisa di-fast-forward.
 
-Pembaruan kode di repo Wabot memperbarui backend bot di VPS. UI Netlify hanya perlu
-redeploy ketika kode repository Website-botwa berubah; UI yang sama langsung memakai
-API Wabot versi terbaru setelah deployment backend berhasil.
+Pembaruan kode di repo Wabot memperbarui backend bot di VPS. Website perlu dibuild dan
+di-deploy ulang ketika kode repository Website-botwa berubah; UI yang sama langsung
+memakai API Wabot versi terbaru setelah deployment backend berhasil.

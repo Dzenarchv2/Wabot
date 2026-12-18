@@ -1,0 +1,25 @@
+[Unit]
+Description=Wabot WhatsApp session for account %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=wabot
+Group=wabot
+WorkingDirectory=/opt/wabot
+EnvironmentFile=/opt/wabot/.env
+EnvironmentFile=/var/lib/wabot/users/%i/session.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/env node /opt/wabot/bot.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGTERM
+StateDirectory=wabot
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/wabot/users/%i
+
+[Install]
+WantedBy=multi-user.target

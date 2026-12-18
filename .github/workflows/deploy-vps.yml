@@ -48,4 +48,4 @@ jobs:
           chmod 600 "$HOME/.ssh/id_ed25519" "$HOME/.ssh/known_hosts"
           ssh -i "$HOME/.ssh/id_ed25519" -p "$port" -o BatchMode=yes -o StrictHostKeyChecking=yes \
             "$VPS_USER@$VPS_HOST" \
-            'set -eu; cd /opt/wabot; git fetch origin main; git merge --ff-only origin/main; npm ci --omit=dev; sudo /usr/bin/systemctl restart wabot.service; sudo /usr/bin/systemctl restart wabot-control.service'
+            'set -eu; cd /opt/wabot; git fetch origin main; git merge --ff-only origin/main; npm ci --omit=dev; sudo /usr/bin/systemctl restart wabot.service; sudo /usr/bin/systemctl restart wabot-control.service; for unit in $(/usr/bin/systemctl list-units --type=service --state=active --no-legend "wabot-user@*.service"); do case "$unit" in wabot-user@*.service) sudo /usr/bin/systemctl restart "$unit";; esac; done'
