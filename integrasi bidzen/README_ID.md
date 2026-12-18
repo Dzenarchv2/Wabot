@@ -31,7 +31,7 @@
 - **📺 Anime & Manga:** Pencarian AniList & MyAnimeList, jadwal tayang anime harian, deteksi judul anime dari screenshot (`!whatanime`), serta gambar anime acak.
 - **🌐 Arsitektur Multi-Server:** Menjalankan **Bot WhatsApp**, **REST API Lokal (Port 3000)**, dan **Server Python (Port 5000)** secara bersamaan dalam satu perintah (`index.js`).
 - **🖥️ Dashboard Web Bizenn:** Kelola layanan bot di VPS, prefix, dan mode owner saja melalui [bizenn.netlify.app](https://bizenn.netlify.app).
-
+**WEBSITE MASIH DALAM VERSI BETA!**
 ---
 
 ## 🗂️ Struktur Proyek
@@ -57,6 +57,7 @@ Wabot/
 ---
 
 ## 🖥️ Dashboard Web Bizenn
+**WEBSITE MASIH DALAM VERSI BETA!**
 
 Website [Bizenn](https://bizenn.netlify.app) menyediakan dashboard yang hanya bisa
 digunakan setelah login. Setiap akun dapat menautkan satu nomor WhatsApp pribadi
