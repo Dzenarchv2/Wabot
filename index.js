@@ -14,7 +14,7 @@ function start(name, file) {
 }
 
 start('API', './api.js');
-start('Bot WhatsApp', './bot.js');
+if (process.env.WABOT_SKIP_BOT !== '1') start('Bot WhatsApp', './bot.js');
 
 const pyPath = path.join(__dirname, 'integrasi bidzen', 'server.py');
 const pyServer = spawn('python3', [pyPath], { stdio: 'inherit' });

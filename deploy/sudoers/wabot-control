@@ -1,1 +1,1 @@
-wabot ALL=(root) NOPASSWD: /usr/bin/systemctl start wabot.service, /usr/bin/systemctl stop wabot.service, /usr/bin/systemctl restart wabot.service, /usr/bin/systemctl restart wabot-control.service
+wabot ALL=(root) NOPASSWD: /usr/bin/systemctl enable --now wabot-user@*.service, /usr/bin/systemctl disable --now wabot-user@*.service, /usr/bin/systemctl restart wabot-user@*.service, /usr/bin/systemctl restart wabot.service, /usr/bin/systemctl restart wabot-control.service

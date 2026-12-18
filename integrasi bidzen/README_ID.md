@@ -59,15 +59,18 @@ Wabot/
 ## 🖥️ Dashboard Web Bizenn
 
 Website [Bizenn](https://bizenn.netlify.app) menyediakan dashboard yang hanya bisa
-digunakan setelah login. Panel Wabot dapat melihat status layanan, menjalankan,
-mematikan, atau me-restart bot di VPS, serta mengubah prefix dan mode owner saja.
-Percakapan tetap dilakukan melalui WhatsApp; website berfungsi sebagai panel kontrol.
+digunakan setelah login. Setiap akun dapat menautkan satu nomor WhatsApp pribadi
+melalui QR atau kode pairing, mengubah prefix dan mode owner saja, serta menjalankan,
+mematikan sementara, me-restart, atau memutuskan sesinya sendiri. VPS mendukung
+maksimal dua sesi WhatsApp aktif; website dibatasi dua akun dan satu perangkat login
+aktif per akun. Percakapan tetap berlangsung di WhatsApp; website adalah panel kontrol.
 
 API kontrol hanya listen di localhost dan harus dipublikasikan melalui reverse proxy
-HTTPS. Akses dibatasi ke email admin Supabase yang dikonfigurasi dan token bearer
-rahasia. Ikuti [panduan setup VPS, Netlify, dan auto-deploy](./SETUP_CONTROL_ID.md).
-Setelah GitHub Actions secrets disiapkan, setiap push ke `main` memperbarui Wabot di
-VPS. UI website diperbarui melalui repository Website-botwa.
+HTTPS. Setiap permintaan diverifikasi terhadap akun dan perangkat Supabase serta token
+bearer rahasia di server. Ikuti [panduan setup VPS, Netlify, dan auto-deploy](./SETUP_CONTROL_ID.md).
+Setelah GitHub Actions secrets disiapkan, setiap push ke `main` memperbarui Wabot dan
+me-restart sesi yang sedang aktif. UI website diperbarui secara terpisah dari
+repository Website-botwa.
 
 ---
 

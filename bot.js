@@ -18,7 +18,24 @@ const OWNER_NUMBER = process.env.OWNER_NUMBER || "628**********";
 const OWNER_IDS = (process.env.OWNER_IDS || "").split(",").map(s => s.trim()).filter(Boolean);
 const OWNERS = [OWNER_NUMBER, ...OWNER_IDS];
 const PAIRING_NUMBER = process.env.PAIRING_NUMBER || OWNER_NUMBER;
+const STATUS_FILE = process.env.WABOT_STATUS_FILE;
 global.botStart = Date.now();
+
+function updateSessionStatus(update) {
+    if (!STATUS_FILE) return;
+    try {
+        fs.mkdirSync(require('path').dirname(STATUS_FILE), { recursive: true, mode: 0o700 });
+        const previous = (() => {
+            try { return JSON.parse(fs.readFileSync(STATUS_FILE, 'utf8')); } catch { return {}; }
+        })();
+        const next = { ...previous, ...update, updatedAt: new Date().toISOString() };
+        const temporary = `${STATUS_FILE}.tmp`;
+        fs.writeFileSync(temporary, `${JSON.stringify(next)}\n`, { mode: 0o600 });
+        fs.renameSync(temporary, STATUS_FILE);
+    } catch (error) {
+        console.error('Gagal memperbarui status sesi:', error.message);
+    }
+}
 
 // Database lama (teks welcome/goodbye dari .setwelcome)
 function loadDB() {
@@ -98,17 +115,30 @@ const sock = makeWASocket({
     sock.ev.on('connection.update', async (update) => {
         const { connection, lastDisconnect, qr } = update;
 
-        if (qr) qrcode.generate(qr, { small: true });
+        if (qr) {
+            if (!STATUS_FILE) qrcode.generate(qr, { small: true });
+            updateSessionStatus({
+                state: 'pairing',
+                connected: false,
+                qr,
+                qrUpdatedAt: Date.now(),
+                pairingCode: null,
+            });
+        }
         if (qr && !sock.authState.creds.registered && !global.reqPairing) {
             global.reqPairing = true;
             try {
                 const code = await sock.requestPairingCode(PAIRING_NUMBER);
-                console.log(`\n=================================`);
-                console.log(`🔑 PAIRING CODE: ${code}`);
-                console.log(`=================================\n`);
+                updateSessionStatus({ state: 'pairing', pairingCode: code });
+                if (!STATUS_FILE) {
+                    console.log(`\n=================================`);
+                    console.log(`🔑 PAIRING CODE: ${code}`);
+                    console.log(`=================================\n`);
+                }
             } catch (err) {
                 global.reqPairing = false;
                 console.log("Gagal minta pairing code:", err);
+                updateSessionStatus({ state: 'error', connected: false, error: 'Gagal meminta kode pairing.' });
             }
         }
 
@@ -118,11 +148,23 @@ const sock = makeWASocket({
             global.reqPairing = false;
             if (statusCode === DisconnectReason.loggedOut) {
                 console.log('🚪 Sesi logout. Hapus folder auth_info lalu jalankan ulang untuk pairing baru.');
+                updateSessionStatus({ state: 'logged_out', connected: false, qr: null, pairingCode: null });
             } else {
+                updateSessionStatus({ state: 'reconnecting', connected: false, qr: null, pairingCode: null });
                 setTimeout(startBot, 3000);
             }
         } else if (connection === 'open') {
-            console.log(`✅ Bot connected to WhatsApp! Nomor bot: ${jidNum(sock.user?.id)}`);
+            const connectedNumber = jidNum(sock.user?.id);
+            console.log(`✅ Bot connected to WhatsApp! Nomor bot: ${connectedNumber}`);
+            updateSessionStatus({
+                state: 'connected',
+                connected: true,
+                connectedNumber,
+                qr: null,
+                pairingCode: null,
+            });
+        } else if (connection === 'connecting') {
+            updateSessionStatus({ state: 'connecting', connected: false, error: null });
         }
     });
 
@@ -223,4 +265,5 @@ const sock = makeWASocket({
     });
 }
 
+updateSessionStatus({ state: 'starting', connected: false, qr: null, pairingCode: null });
 startBot();

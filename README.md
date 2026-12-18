@@ -59,16 +59,19 @@ Wabot/
 ## 🖥️ Bizenn Web Dashboard
 
 The public [Bizenn website](https://bizenn.netlify.app) provides a login-protected
-dashboard for bot management. Its Wabot panel can check service status, start, stop,
-or restart the VPS service, and update the command prefix and owner-only mode. WhatsApp
-conversations still happen in WhatsApp; the website is the control panel.
+dashboard. Each website account can pair one personal WhatsApp number using the QR
+code or pairing code, edit its bot prefix and owner-only mode, and start, stop, restart,
+or disconnect its own session. The VPS supports up to two active WhatsApp sessions and
+the website is limited to two accounts with one active browser device per account.
+WhatsApp conversations still happen in WhatsApp; the website is the control panel.
 
 The control API binds to localhost and must be exposed through an HTTPS reverse proxy.
-Only the configured Supabase admin email can use it, and every request also requires a
-private bearer token. Configure systemd and GitHub Actions auto-deploy by following
+Each dashboard request is authorized against its Supabase account/device and a private
+server-only bearer token. Configure systemd and GitHub Actions auto-deploy by following
 [`integrasi bidzen/SETUP_CONTROL_ID.md`](./integrasi%20bidzen/SETUP_CONTROL_ID.md).
-Pushes to `main` deploy Wabot to the VPS once the required GitHub Actions secrets are
-configured. The website UI itself deploys from the Website-botwa repository.
+Pushes to `main` deploy Wabot and restart its active WhatsApp sessions after the
+required GitHub Actions secrets are configured. The website UI deploys separately from
+the Website-botwa repository.
 
 ---
 
