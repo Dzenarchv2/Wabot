@@ -31,6 +31,7 @@
 - **📺 Anime & Manga:** Search AniList & MyAnimeList, daily airing schedules, anime scene finder from screenshots (`!whatanime`), and random anime artwork.
 - **🌐 Multi-Server Architecture:** Runs the **WhatsApp Bot**, **Local REST API (Port 3000)**, and **Python Server (Port 5000)** simultaneously from a single entry point (`index.js`).
 - **🖥️ Bizenn Web Dashboard:** Manage the VPS bot service, prefix, and owner-only mode from [bizenn.netlify.app](https://bizenn.netlify.app).
+**WEBSITE IS STILL IN BETA VERSION!**
 
 ---
 
@@ -57,6 +58,7 @@ Wabot/
 ---
 
 ## 🖥️ Bizenn Web Dashboard
+**WEBSITE IS STILL IN BETA VERSION!**
 
 The public [Bizenn website](https://bizenn.netlify.app) provides a login-protected
 dashboard. Each website account can pair one personal WhatsApp number using the QR
