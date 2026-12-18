@@ -15,7 +15,7 @@ const ORDER = Object.keys(CAT);
 // Kategori command lama (file tanpa properti "category")
 const LEGACY = {
     ai: 'AI', ghstalk: 'SEARCH', wiki: 'SEARCH', cuaca: 'TOOLS', translate: 'TOOLS', iqc: 'TOOLS',
-    tomp3: 'TOOLS', tovn: 'TOOLS', tourl: 'TOOLS', toimg: 'STICKER', sticker: 'STICKER', brat: 'STICKER',
+    tomp3: 'TOOLS', tovn: 'TOOLS', sa: 'STICKER', tourl: 'TOOLS', toimg: 'STICKER', sticker: 'STICKER', brat: 'STICKER',
     qc: 'STICKER', smeme: 'STICKER', truth: 'FUN', dare: 'FUN', quote: 'FUN', ship: 'FUN',
     ping: 'GENERAL', stats: 'BOT', tt: 'DOWNLOADER', yt: 'DOWNLOADER',
     tagall: 'GROUP_ADMIN', kick: 'GROUP_ADMIN', promote: 'GROUP_ADMIN', demote: 'GROUP_ADMIN',
@@ -83,6 +83,7 @@ const INFO = {
     ai: ['.ai Halo', 'Tanya AI'], sticker: [IMG.replace('gambar', 'gambar/video') + '.sticker', 'Buat stiker'], brat: ['.brat teks', 'Stiker gaya brat'],
     qc: ['.qc halo', 'Stiker kutipan chat'], iqc: ['.iqc teks', 'Stiker chat gaya iPhone'], toimg: ['Reply stiker: .toimg', 'Stiker jadi gambar'],
     tomp3: ['Reply video/audio: .tomp3', 'Video/audio jadi MP3'], tovn: ['Reply video/audio: .tovn', 'Jadi voice note'],
+    sa: ['Reply video: .sa', 'Ambil suara video dan kirim sebagai voice note WhatsApp'],
     cuaca: ['.cuaca Jakarta', 'Cuaca suatu kota'], ghstalk: ['.ghstalk torvalds', 'Info akun GitHub'], tagall: ['.tagall pesan', 'Tag semua member (admin)'],
     bc: ['.bc pesan', 'Broadcast ke semua grup (owner)'], selftest: ['.selftest', 'Tes fitur bot (owner)'], ping: ['.ping', 'Cek kecepatan respon'], stats: ['.stats', 'Statistik bot'],
 };
