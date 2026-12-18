@@ -6,7 +6,7 @@ const ORDER = ['AI', 'ANIMANGA', 'BOT', 'DOWNLOADER', 'FUN', 'GAME', 'GENERAL', 
 // Kategori untuk command lama (file tanpa properti "category")
 const LEGACY = {
     ai: 'AI', ghstalk: 'SEARCH', wiki: 'SEARCH', cuaca: 'TOOLS', translate: 'TOOLS', iqc: 'TOOLS',
-    tomp3: 'TOOLS', tovn: 'TOOLS', tourl: 'TOOLS', toimg: 'STICKER', sticker: 'STICKER', brat: 'STICKER',
+    tomp3: 'TOOLS', tovn: 'TOOLS', sa: 'STICKER', tourl: 'TOOLS', toimg: 'STICKER', sticker: 'STICKER', brat: 'STICKER',
     qc: 'STICKER', smeme: 'STICKER', truth: 'FUN', dare: 'FUN', quote: 'FUN', ship: 'FUN',
     ping: 'GENERAL', stats: 'BOT', menu: 'GENERAL', help: 'GENERAL', tt: 'DOWNLOADER', yt: 'DOWNLOADER',
     tagall: 'GROUP_ADMIN', kick: 'GROUP_ADMIN', promote: 'GROUP_ADMIN', demote: 'GROUP_ADMIN',

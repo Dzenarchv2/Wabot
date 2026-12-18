@@ -165,6 +165,7 @@ npm start
 | `!help <command>` | Melihat panduan dan contoh penggunaan perintah |
 | `!ai <pertanyaan>` | Tanya jawab dengan AI |
 | `!sticker` | Ubah gambar/video menjadi stiker WhatsApp |
+| Balas video dengan `!sa` | Ambil suaranya dan kirim sebagai voice note WhatsApp |
 | `!ig` / `!tt` / `!yt` | Unduh video Instagram, TikTok, atau YouTube |
 | `!tebakbendera` | Mulai mini-game tebak bendera negara |
 

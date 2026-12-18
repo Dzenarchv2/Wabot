@@ -169,6 +169,7 @@ npm start
 | `!help <command>` | View usage guide and examples |
 | `!ai <prompt>` | Ask AI assistant |
 | `!sticker` | Convert image/video to WhatsApp sticker |
+| Reply to a video with `!sa` | Extract its sound and send it as a WhatsApp voice note |
 | `!ig` / `!tt` / `!yt` | Download videos from Instagram, TikTok, or YouTube |
 | `!tebakbendera` | Start flag guessing mini-game |
 
