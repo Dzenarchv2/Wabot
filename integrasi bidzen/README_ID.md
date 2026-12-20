@@ -33,6 +33,7 @@
 - **🖥️ Dashboard Web Bizenn:** Kelola layanan bot di VPS, prefix, dan mode owner saja melalui [bizenn.netlify.app](https://bizenn.netlify.app)/[app.bijenn.workers.dev](https://app.bijenn.workers.dev).
 
 **WEBSITE MASIH DALAM VERSI BETA!**
+
 ---
 
 ## 🗂️ Struktur Proyek
