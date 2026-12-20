@@ -30,7 +30,8 @@
 - **🎮 Mini-Games & Sistem Level:** Permainan interaktif di chat (`!tebakbendera`, `!tebakibukota`, `!susunkata`, `!tebakkata`, `!math`) lengkap dengan XP, poin, hadiah harian (`!daily`), dan papan peringkat.
 - **📺 Anime & Manga:** Pencarian AniList & MyAnimeList, jadwal tayang anime harian, deteksi judul anime dari screenshot (`!whatanime`), serta gambar anime acak.
 - **🌐 Arsitektur Multi-Server:** Menjalankan **Bot WhatsApp**, **REST API Lokal (Port 3000)**, dan **Server Python (Port 5000)** secara bersamaan dalam satu perintah (`index.js`).
-- **🖥️ Dashboard Web Bizenn:** Kelola layanan bot di VPS, prefix, dan mode owner saja melalui [bizenn.netlify.app](https://bizenn.netlify.app).
+- **🖥️ Dashboard Web Bizenn:** Kelola layanan bot di VPS, prefix, dan mode owner saja melalui [bizenn.netlify.app](https://bizenn.netlify.app)/[app.bijenn.workers.dev](https://app.bijenn.workers.dev).
+
 **WEBSITE MASIH DALAM VERSI BETA!**
 ---
 
@@ -59,7 +60,7 @@ Wabot/
 ## 🖥️ Dashboard Web Bizenn
 **WEBSITE MASIH DALAM VERSI BETA!**
 
-Website [Bizenn](https://bizenn.netlify.app) menyediakan dashboard yang hanya bisa
+Website [Bizenn](https://bizenn.netlify.app)[Bizenn 2](https://app.bijenn.workers.dev) menyediakan dashboard yang hanya bisa
 digunakan setelah login. Setiap akun dapat menautkan satu nomor WhatsApp pribadi
 melalui QR atau kode pairing, mengubah prefix dan mode owner saja, serta menjalankan,
 mematikan sementara, me-restart, atau memutuskan sesinya sendiri. VPS mendukung
