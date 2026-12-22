@@ -17,6 +17,16 @@
   <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License" />
 </p>
 
+<!-- sociabuzz:top -->
+<p>
+  <a href="https://sociabuzz.com/zenm_" target="_blank">
+    <img src="https://img.shields.io/badge/Sociabuzz-For%20Coffee-F97316?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="For coffee on Sociabuzz">
+  </a>
+  <br>
+  <sub>for coffee = <a href="https://sociabuzz.com/zenm_">sociabuzz.com/zenm_</a></sub>
+</p>
+<!-- /sociabuzz:top -->
+
 </div>
 
 ---
@@ -181,6 +191,15 @@ npm start
 ## ⚠️ Security Notice
 
 Never upload `auth_info/`, `.env`, `data.json`, or `database.json` to a public repository. Keep them listed inside `.gitignore`.
+
+<!-- sociabuzz:bottom -->
+## ☕ For Coffee
+
+**For coffee = [sociabuzz.com/zenm_](https://sociabuzz.com/zenm_)**
+
+If Wabot is useful to you, treat me to a coffee to keep it maintained.
+
+<!-- /sociabuzz:bottom -->
 
 ## 📄 License
 

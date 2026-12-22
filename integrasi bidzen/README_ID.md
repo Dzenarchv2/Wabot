@@ -17,6 +17,16 @@
   <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License" />
 </p>
 
+<!-- sociabuzz:top -->
+<p>
+  <a href="https://sociabuzz.com/zenm_" target="_blank">
+    <img src="https://img.shields.io/badge/Sociabuzz-Buat%20Ngopi-F97316?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Buat ngopi lewat Sociabuzz">
+  </a>
+  <br>
+  <sub>buat ngopi = <a href="https://sociabuzz.com/zenm_">sociabuzz.com/zenm_</a></sub>
+</p>
+<!-- /sociabuzz:top -->
+
 </div>
 
 ---
@@ -177,6 +187,15 @@ npm start
 ## ⚠️ Catatan Keamanan
 
 Jangan pernah mengunggah folder `auth_info/`, file `.env`, `data.json`, atau `database.json` ke repositori publik. Pastikan semuanya tercatat di dalam `.gitignore`.
+
+<!-- sociabuzz:bottom -->
+## ☕ Buat Ngopi
+
+**Buat ngopi = [sociabuzz.com/zenm_](https://sociabuzz.com/zenm_)**
+
+Kalau Wabot kepake buat kamu, traktir aku kopi biar tetap dirawat.
+
+<!-- /sociabuzz:bottom -->
 
 ## 📄 Lisensi
 
