@@ -40,7 +40,7 @@
 - **🎮 Mini-Games & Leveling:** Interactive chat games (`!tebakbendera`, `!tebakibukota`, `!susunkata`, `!tebakkata`, `!math`) with XP, points, daily rewards (`!daily`), and leaderboards.
 - **📺 Anime & Manga:** Search AniList & MyAnimeList, daily airing schedules, anime scene finder from screenshots (`!whatanime`), and random anime artwork.
 - **🌐 Multi-Server Architecture:** Runs the **WhatsApp Bot**, **Local REST API (Port 3000)**, and **Python Server (Port 5000)** simultaneously from a single entry point (`index.js`).
-- **🖥️ Bizenn Web Dashboard:** Manage the VPS bot service, prefix, and owner-only mode from [bizenn.netlify.app](https://bizenn.netlify.app)/[app.bijenn.workers.dev](https://app.bijenn.workers.dev).
+- **🖥️ Bizenn Web Dashboard:** Manage the VPS bot service, prefix, and owner-only mode from [app.bijenn.workers.dev](https://app.bijenn.workers.dev).
 
 **WEBSITE IS STILL IN BETA VERSION!**
 
@@ -71,7 +71,7 @@ Wabot/
 ## 🖥️ Bizenn Web Dashboard
 **WEBSITE IS STILL IN BETA VERSION!**
 
-The public [Bizenn website](https://bizenn.netlify.app) or [Bizenn website 2](https://app.bijenn.workers.dev) provides a login-protected
+The public [Bizenn website](https://app.bijenn.workers.dev) provides a login-protected
 dashboard. Each website account can pair one personal WhatsApp number using the QR
 code or pairing code, edit its bot prefix and owner-only mode, and start, stop, restart,
 or disconnect its own session. The VPS supports up to two active WhatsApp sessions and
