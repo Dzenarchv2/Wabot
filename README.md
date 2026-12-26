@@ -1,206 +1,109 @@
-<div align="center">
+# Wabot v2.0.0
 
-<img src="https://github.com/Dzenarchv2/Wabot/blob/main/integrasi%20bidzen/image.jpg?raw=true" alt="WABOT Banner" width="100%" />
+Multi-feature WhatsApp Bot built with [@whiskeysockets/baileys](https://github.com/WhiskeySockets/Baileys). Compatible with **Termux** and **VPS Linux**. Includes AI chat, sticker maker, media downloader, mini-games, group security, and a built-in Anime REST API.
 
-<h3>A modular, lightweight Multi-Device WhatsApp Bot powered by Baileys, built-in REST API, and Python Server integration.</h3>
+## Fitur
 
-<p>
-  <a href="https://github.com/Dzenarchv2/Wabot/blob/main/README.md"><img src="https://img.shields.io/badge/Language-English-059669?style=for-the-badge" alt="English"></a>
-  <a href="https://github.com/Dzenarchv2/Wabot/blob/main/integrasi%20bidzen/README_ID.md"><img src="https://img.shields.io/badge/Bahasa-Indonesia-1f2937?style=for-the-badge" alt="Bahasa Indonesia"></a>
-</p>
+- 🤖 Multi-device WhatsApp bot (Baileys)
+- 💬 AI chat (Groq + Google Gemini)
+- 🖼️ Sticker maker, image tools, canvas
+- 📥 Media downloader (YouTube, TikTok, Instagram, dll)
+- 🎮 Mini-games & RPG economy
+- 👥 Group management (welcome/goodbye, antilink, badword, mute)
+- 🌐 REST API (anime search, random anime, health check)
+- 📊 Web control panel (multi-user session, pairing, settings)
+- 📱 Termux compatible
+- 🐳 Docker & systemd support untuk VPS
 
-<p>
-  <img src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
-  <img src="https://img.shields.io/badge/Baileys-Multi--Device-25D366?style=flat-square&logo=whatsapp&logoColor=white" alt="Baileys" />
-  <img src="https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Platform-Termux%20%7C%20Linux%20%7C%20Windows-0f172a?style=flat-square" alt="Platform" />
-  <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License" />
-</p>
+## Struktur Proyek
 
-<!-- sociabuzz:top -->
-<p>
-  <a href="https://sociabuzz.com/zenm_" target="_blank">
-    <img src="https://img.shields.io/badge/Sociabuzz-For%20Coffee-F97316?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="For coffee on Sociabuzz">
-  </a>
-  <br>
-  <sub>for coffee = <a href="https://sociabuzz.com/zenm_">sociabuzz.com/zenm_</a></sub>
-</p>
-<!-- /sociabuzz:top -->
-
-</div>
-
----
-
-## ✨ Key Features
-
-- **🤖 AI & Smart Search:** Fast AI Q&A powered by **Groq SDK** (`llama-3.1-8b-instant`) and Google Generative AI, plus weather, Wikipedia, BMKG earthquake alerts, prayer times, crypto prices, and currency exchange rates.
-- **🖼️ Sticker & Media Studio:** Create image/video stickers (`!sticker`), brat text stickers (`!brat`), iPhone chat quotes (`!iqc`), quote chat (`!qc`), memes (`!smeme`), media converters (`!toimg`, `!tomp3`, `!tovn`), Text-to-Speech (`!tts`), and 12 FFmpeg image filters.
-- **📥 Multi-Platform Downloader:** Download videos from TikTok (`!tt`), YouTube (`!yt`), Instagram (`!ig`), Facebook (`!fb`), Twitter/X (`!tw`), Pinterest (`!pin`), universal links (`!dl`), and upload media to direct URLs via Catbox (`!tourl`).
-- **🛡️ Group Moderation & Security:** Custom Welcome/Goodbye messages, Antilink, Badword filter, 3-strike Warn system (`!warn`), Mute/Ban, Hidetag/Tagall, active member stats, and Sider detector.
-- **🎮 Mini-Games & Leveling:** Interactive chat games (`!tebakbendera`, `!tebakibukota`, `!susunkata`, `!tebakkata`, `!math`) with XP, points, daily rewards (`!daily`), and leaderboards.
-- **📺 Anime & Manga:** Search AniList & MyAnimeList, daily airing schedules, anime scene finder from screenshots (`!whatanime`), and random anime artwork.
-- **🌐 Multi-Server Architecture:** Runs the **WhatsApp Bot**, **Local REST API (Port 3000)**, and **Python Server (Port 5000)** simultaneously from a single entry point (`index.js`).
-- **🖥️ Bizenn Web Dashboard:** Manage the VPS bot service, prefix, and owner-only mode from [app.bijenn.workers.dev](https://app.bijenn.workers.dev).
-
-**WEBSITE IS STILL IN BETA VERSION!**
-
----
-
-## 🗂️ Project Structure
-
-```text
-Wabot/
-├── commands/              # 280+ modular bot command files
-├── lib/                   # Database helpers, game engine, & moderation hooks
-├── deploy/                 # systemd units and restricted sudo policies
-├── integrasi bidzen/
-│   ├── server.py          # Local Python HTTP server (Port 5000)
-│   ├── image.jpg          # Repository banner asset
-│   └── README_ID.md       # Indonesian documentation
-├── api.js                 # Local REST API & static web server (Port 3000)
-├── control-api.js         # Authenticated local API for dashboard controls (Port 3100)
-├── animeimg.js            # Multi-source random anime image fetcher
-├── bot.js                 # Core Baileys connection & message handler
-├── index.js               # Main entry point (Bot + API + Python Server)
-├── .env.example           # Environment configuration template
-└── package.json           # Project dependencies
+```
+wabot/
+├── index.js          # Entry point (graceful shutdown, health check)
+├── bot.js            # Logic bot WhatsApp (Baileys)
+├── api.js            # REST API (anime, ping, static web)
+├── control-api.js    # API kontrol multi-user sesi (systemd integration)
+├── package.json      # Dependensi & skrip
+├── .env.example      # Contoh variabel lingkungan
+├── .gitignore        # File yang diabaikan git
+├── commands/         # Perintah bot (folder)
+├── lib/              # Library internal (data, games, hooks, util, web-settings)
+├── integrasi bidzen/ # Integrasi server Python (opsional)
+├── deploy/           # File deployment (systemd, setup script)
+│   ├── scripts/
+│   └── systemd/
+├── Dockerfile        # Build image Docker
+└── docker-compose.yml# Orkestrasi Docker
 ```
 
----
+## Instalasi Lokal
 
-## 🖥️ Bizenn Web Dashboard
-**WEBSITE IS STILL IN BETA VERSION!**
+### Via Termux (Android)
 
-The public [Bizenn website](https://app.bijenn.workers.dev) provides a login-protected
-dashboard. Each website account can pair one personal WhatsApp number using the QR
-code or pairing code, edit its bot prefix and owner-only mode, and start, stop, restart,
-or disconnect its own session. The VPS supports up to two active WhatsApp sessions and
-the website is limited to two accounts with one active browser device per account.
-WhatsApp conversations still happen in WhatsApp; the website is the control panel.
-
-The control API binds to localhost and must be exposed through an HTTPS reverse proxy.
-Each dashboard request is authorized against its Supabase account/device and a private
-server-only bearer token. Configure systemd and GitHub Actions auto-deploy by following
-[`integrasi bidzen/SETUP_CONTROL_ID.md`](./integrasi%20bidzen/SETUP_CONTROL_ID.md).
-Pushes to `main` deploy Wabot and restart its active WhatsApp sessions after the
-required GitHub Actions secrets are configured. The website UI deploys separately from
-the Website-botwa repository.
-
----
-
-## 📦 Installation
-
-Choose the setup instructions matching your operating system or server environment:
-
-### 📱 1. Termux (Android)
 ```bash
-pkg update && pkg upgrade -y
-pkg install nodejs python git ffmpeg -y
-pip install yt-dlp
-
+pkg install nodejs git python3
 git clone https://github.com/Dzenarchv2/Wabot.git
 cd Wabot
 npm install
-
 cp .env.example .env
-nano .env
+# Edit .env dan isi GROQ_API_KEY, OWNER_NUMBER
+npm start
 ```
 
-### 🐧 2. Linux (Ubuntu / Debian / VPS)
+### Via VPS (Ubuntu/Debian)
+
 ```bash
-sudo apt update && sudo apt upgrade -y
-sudo apt install -y curl git ffmpeg python3 python3-pip
+# Gunakan script setup otomatis
+bash deploy/scripts/setup-vps.sh
 
-# Install Node.js 20 LTS
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt install -y nodejs
-
-# Install yt-dlp
-pip3 install yt-dlp --break-system-packages
-
+# Atau manual
 git clone https://github.com/Dzenarchv2/Wabot.git
 cd Wabot
 npm install
-
 cp .env.example .env
-nano .env
-```
-
-### 🪟 3. Windows (PC / Laptop / Windows VPS — PowerShell)
-Run **PowerShell** as Administrator to install the prerequisites, then clone and configure the bot:
-```powershell
-# Install Node.js LTS, Python, Git, and FFmpeg via winget
-winget install -e --id OpenJS.NodeJS.LTS
-winget install -e --id Python.Python.3.12
-winget install -e --id Git.Git
-winget install -e --id Gyan.FFmpeg
-
-# Restart PowerShell so PATH updates take effect, then run:
-pip install yt-dlp
-git clone https://github.com/Dzenarchv2/Wabot.git
-Set-Location Wabot
-npm install
-
-Copy-Item .env.example .env
-notepad .env
-```
-
-> **Note:** Inside `.env`, fill in your `GROQ_API_KEY`, `OWNER_NUMBER`, `PAIRING_NUMBER`, `BOT_PREFIX=!`, and `PORT=3000`.
-
----
-
-## 🚀 Running the Bot
-
-For the Bizenn dashboard integration (VPS controls, systemd setup, and GitHub
-auto-deployment), see [`integrasi bidzen/SETUP_CONTROL_ID.md`](./integrasi%20bidzen/SETUP_CONTROL_ID.md).
-
-### Termux & Linux (Bash)
-```bash
-npm start
-```
-*(Optional for Linux VPS — keep running in the background using PM2:)*
-```bash
-sudo npm install -g pm2
-pm2 start index.js --name wabot
-pm2 save
-```
-
-### Windows (PowerShell)
-```powershell
+nano .env  # isi GROQ_API_KEY dan OWNER_NUMBER
 npm start
 ```
 
-- **Login via Pairing Code:** Enter the 8-digit code shown in the terminal into **WhatsApp > Linked Devices > Link a Device > Link with phone number instead**.
+### Via Docker
 
----
+```bash
+docker compose up -d
+```
 
-## 💡 Example Commands
+## Variabel Lingkungan (`.env`)
 
-| Command | Description |
-| :--- | :--- |
-| `!menu` / `!menu tools` | Show all commands or filter by category |
-| `!help <command>` | View usage guide and examples |
-| `!ai <prompt>` | Ask AI assistant |
-| `!sticker` | Convert image/video to WhatsApp sticker |
-| Reply to a video with `!sa` | Extract its sound and send it as a WhatsApp voice note |
-| `!ig` / `!tt` / `!yt` | Download videos from Instagram, TikTok, or YouTube |
-| `!tebakbendera` | Start flag guessing mini-game |
+| Variabel | Deskripsi | Contoh |
+|----------|-----------|--------|
+| `GROQ_API_KEY` | API key dari [console.groq.com](https://console.groq.com) | `gsk_...` |
+| `OWNER_NUMBER` | Nomor owner WhatsApp (kode negara) | `628123456789` |
+| `PORT` | Port API HTTP | `3000` |
+| `HEALTH_PORT` | Port health check | `3001` |
+| `ALLOWED_ORIGIN` | CORS origin untuk API | `*` atau `https://domainmu.com` |
+| `WABOT_SKIP_BOT` | Set `1` untuk tidak menjalankan bot WhatsApp | `0` |
+| `API_CACHE_TTL` | Waktu cache API (ms) | `60000` |
+| `API_RATE_LIMIT_MAX` | Batas request per menit per IP | `60` |
 
----
+## Endpoint API
 
-## ⚠️ Security Notice
+| Endpoint | Method | Deskripsi |
+|----------|--------|-----------|
+| `/api/ping` | GET | Cek apakah API hidup |
+| `/api/health` | GET | Health check detail |
+| `/api/anime/random` | GET | Gambar anime acak |
+| `/api/anime/search?q=nama` | GET | Cari anime via AniList |
 
-Never upload `auth_info/`, `.env`, `data.json`, or `database.json` to a public repository. Keep them listed inside `.gitignore`.
+## Deployment VPS (systemd)
 
-<!-- sociabuzz:bottom -->
-## ☕ For Coffee
+```bash
+sudo cp deploy/systemd/wabot.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now wabot
+sudo journalctl -u wabot -f
+```
 
-**For coffee = [sociabuzz.com/zenm_](https://sociabuzz.com/zenm_)**
+Untuk multi-user session, gunakan template `wabot-user@.service`.
 
-If Wabot is useful to you, treat me to a coffee to keep it maintained.
+## Lisensi
 
-<!-- /sociabuzz:bottom -->
-
-## 📄 License
-
-Licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
+[MIT](LICENSE)
